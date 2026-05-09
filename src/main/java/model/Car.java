@@ -7,13 +7,13 @@ public class Car extends Vehicle {
         this.bodyType = bodyType;
     }
     // Геттеры
-    public String GetBodyType() { return bodyType; }
+    public String getBodyType() { return bodyType; }
     // Сеттеры
     public void SetBodyType(String bodyType) { this.bodyType = bodyType; }
     // Переопределение метода родителя
     @Override
     public void DisplayTechnicalSpecs() {
-        System.out.println("Легковой автомобиль: " + GetBrand() + "-" + GetModel() + ", Кузов: " + bodyType + ", Vin: " +
-                GetVin() + ", Цена: " + GetPrice() + ", Статус:" + GetStatus());
+        System.out.println("Легковой автомобиль: " + getBrand() + "-" + getModel() + ", Кузов: " + bodyType + ", Vin: " +
+                getVin() + ", Цена: " + getPrice() + ", Статус:" + getStatus());
     }
 }

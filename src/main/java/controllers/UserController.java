@@ -36,7 +36,7 @@ public class UserController {
                         res.getInt("role_id")
                 );
 
-                System.out.println("Пользователь " + user.GetLogin() + " вошел в систему.");
+                System.out.println("Пользователь " + user.getLogin() + " вошел в систему.");
                 return new Response(true, "Авторизация прошла успешно!", user);
             } else {
                 return new Response(false, "Ошибка: Неверный логин или пароль", null);
@@ -49,31 +49,56 @@ public class UserController {
     }
     // Регистрация для гостя
     public Response register(network.Request request) {
-        // Клиент присылает объект ClientUser с логином и паролем
-        model.User newUser = (model.User) request.getData();
+        // Распаковываем наш "конверт"
+        network.RegistrationData data = (network.RegistrationData) request.getData();
+        model.User user = data.getUser();
+        model.Customer customer = data.getCustomer();
 
-        // Проверка, не занят ли логин
-        String checkSql = "SELECT id FROM users WHERE login = ?";
-        String insertSql = "INSERT INTO users (login, password, role_id) VALUES (?, ?, ?)";
+        java.sql.Connection db = null;
+        try {
+            db = database.DatabaseHandler.getInstance().getConnection();
+            db.setAutoCommit(false); // Начинаем транзакцию
 
-        try (java.sql.Connection db = database.DatabaseHandler.getInstance().getConnection();
-             java.sql.PreparedStatement checkSt = db.prepareStatement(checkSql)) {
+            // 1. Создаем запись в таблице users
+            String sqlUser = "INSERT INTO users (login, password, role_id) VALUES (?, ?, 3)"; // 3 - роль клиента
+            int newUserId = 0;
 
-            checkSt.setString(1, newUser.GetLogin());
-            if (checkSt.executeQuery().next()) {
-                return new Response(false, "Этот логин уже занят", null);
+            try (java.sql.PreparedStatement stUser = db.prepareStatement(sqlUser, java.sql.Statement.RETURN_GENERATED_KEYS)) {
+                stUser.setString(1, user.getLogin());
+                stUser.setString(2, user.getPassword());
+                stUser.executeUpdate();
+
+                // Достаем сгенерированный базой ID пользователя
+                java.sql.ResultSet rs = stUser.getGeneratedKeys();
+                if (rs.next()) {
+                    newUserId = rs.getInt(1);
+                }
             }
 
-            try (java.sql.PreparedStatement insertSt = db.prepareStatement(insertSql)) {
-                insertSt.setString(1, newUser.GetLogin());
-                insertSt.setString(2, newUser.GetPassword());
-                insertSt.setInt(3, 3); // 3 — ID роли CUSTOMER в базе
-                insertSt.executeUpdate();
-                return new Response(true, "Регистрация прошла успешно!", null);
+            // 2. Создаем запись в таблице customers, привязывая её к user_id
+            String sqlCust = "INSERT INTO customers (first_name, last_name, phone, user_id) VALUES (?, ?, ?, ?)";
+            try (java.sql.PreparedStatement stCust = db.prepareStatement(sqlCust)) {
+                stCust.setString(1, customer.getFirstName());
+                stCust.setString(2, customer.getLastName());
+                stCust.setString(3, customer.getPhone());
+                stCust.setInt(4, newUserId); // Тот самый ID из первого шага
+                stCust.executeUpdate();
             }
+
+            db.commit(); // Если всё ок — сохраняем обе записи
+            System.out.println("Зарегистрирован новый клиент: " + user.getLogin());
+            return new network.Response(true, "Регистрация прошла успешно!", null);
 
         } catch (Exception e) {
-            return new Response(false, "Ошибка регистрации: " + e.getMessage(), null);
+            if (db != null) {
+                try { db.rollback(); } catch (java.sql.SQLException ex) { ex.printStackTrace(); }
+            }
+            e.printStackTrace();
+            return new network.Response(false, "Ошибка при регистрации: " + e.getMessage(), null);
+        } finally {
+            if (db != null) {
+                try { db.setAutoCommit(true); } catch (java.sql.SQLException e) { e.printStackTrace(); }
+            }
         }
     }
     // Редактирование профиля
@@ -89,8 +114,8 @@ public class UserController {
             // Обновляем телефон (таблица customers)
             String sql1 = "UPDATE customers SET phone = ? WHERE id = ?";
             try (java.sql.PreparedStatement st1 = db.prepareStatement(sql1)) {
-                st1.setString(1, cust.GetPhone());
-                st1.setInt(2, cust.GetID());
+                st1.setString(1, cust.getPhone());
+                st1.setInt(2, cust.getId());
                 st1.executeUpdate();
             }
 
@@ -98,7 +123,7 @@ public class UserController {
             String sql2 = "UPDATE users SET password = ? WHERE id = ?";
             try (java.sql.PreparedStatement st2 = db.prepareStatement(sql2)) {
                 st2.setString(1, "новый_пароль_из_интерфейса");
-                st2.setInt(2, cust.GetUserID());
+                st2.setInt(2, cust.getUserId());
                 st2.executeUpdate();
             }
 
@@ -121,8 +146,8 @@ public class UserController {
         try (java.sql.Connection db = database.DatabaseHandler.getInstance().getConnection();
              java.sql.PreparedStatement st = db.prepareStatement(sql)) {
 
-            st.setString(1, newManager.GetLogin());
-            st.setString(2, newManager.GetPassword());
+            st.setString(1, newManager.getLogin());
+            st.setString(2, newManager.getPassword());
             st.executeUpdate();
 
             return new Response(true, "Новый менеджер успешно добавлен в систему", null);

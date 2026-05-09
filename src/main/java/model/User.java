@@ -13,12 +13,12 @@ public abstract class User implements Serializable {
         this.roleId = roleId;
     }
     // Геттеры
-    public String GetLogin() { return login; }
-    public int GetRoleId() { return roleId; }
-    public String GetPassword() { return password; }
+    public String getLogin() { return login; }
+    public int getRoleId() { return roleId; }
+    public String getPassword() { return password; }
     // Сеттеры
     public void SetLogin(String login) { this.login = login; }
     public void SetPassword(String password) { this.password = password; }
     // Абстрактный метод, который наследники реализуют по-разному
-    public abstract String GetRoleName();
+    public abstract String getRoleName();
 }

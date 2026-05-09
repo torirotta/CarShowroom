@@ -6,7 +6,7 @@ public class Guest extends User {
         super(0, "guest", "", 3);
     }
     @Override
-    public String GetRoleName() {
+    public String getRoleName() {
         return "GUEST";
     }
 }

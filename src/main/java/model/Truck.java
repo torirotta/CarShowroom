@@ -7,13 +7,13 @@ public class Truck extends Vehicle {
         this.loadCapacity = loadCapacity;
     }
     // Геттеры
-    public double GetLoadCapacity() { return loadCapacity; }
+    public double getLoadCapacity() { return loadCapacity; }
     // Сеттеры
     public void SetLoadCapacity(double loadCapacity) { this.loadCapacity = loadCapacity; }
     @Override
     public void DisplayTechnicalSpecs() {
-        System.out.println("Грузовой автомобиль: " + GetBrand() + "-" + GetModel() +
+        System.out.println("Грузовой автомобиль: " + getBrand() + "-" + getModel() +
                 ", Грузоподъёмность: " + loadCapacity + ", Vin: " +
-                GetVin() + ", Цена: " + GetPrice() + ", Статус:" + GetStatus());
+                getVin() + ", Цена: " + getPrice() + ", Статус:" + getStatus());
     }
 }

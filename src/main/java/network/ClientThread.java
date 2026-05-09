@@ -62,7 +62,7 @@ public class ClientThread implements Runnable {
                 case UPDATE_USER_PROFILE -> userController.updateProfile(request);
 
                 // Транспорт
-                case GET_ALL_VEHICLES -> vehicleController.getAllVehicles();
+                case GET_ALL_VEHICLES -> vehicleController.getAllVehicles(request);
                 case GET_VEHICLE_BY_FILTER -> vehicleController.getVehiclesByFilter(request);
                 case ADD_VEHICLE -> vehicleController.addVehicle(request);
                 case DELETE_VEHICLE -> vehicleController.deleteVehicle(request);

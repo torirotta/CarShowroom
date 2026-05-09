@@ -1,6 +1,10 @@
 package client;
 
+import client.enums.StagePath;
+import client.utils.Loader;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
@@ -9,22 +13,16 @@ import javafx.stage.Stage;
 public class ClientApp extends Application {
 
     @Override
-    public void start(Stage primaryStage) {
-        Button btn = new Button("Войти в автосалон");
+    public void start(Stage primaryStage) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/login-view.fxml"));
 
-        // Маленький пример "красоты" через код (позже вынесем в CSS)
-        btn.setStyle("-fx-background-color: #2196F3; -fx-text-fill: white; " +
-                "-fx-font-size: 16px; -fx-background-radius: 10px; " +
-                "-fx-padding: 10 20; -fx-cursor: hand;");
+        Parent root = loader.load();
 
-        StackPane root = new StackPane();
-        root.getChildren().add(btn);
-        root.setStyle("-fx-background-color: #f4f4f4;");
+        Scene scene = new Scene(root, 400, 500);
 
-        Scene scene = new Scene(root, 400, 300);
-
-        primaryStage.setTitle("Автосалон 2026");
+        primaryStage.setTitle("StreetDrift - Автосалон");
         primaryStage.setScene(scene);
+        primaryStage.setResizable(false); // Чтобы дизайн не ломался при растягивании
         primaryStage.show();
     }
 

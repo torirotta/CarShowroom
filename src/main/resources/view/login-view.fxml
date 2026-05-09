@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" prefHeight="500.0" prefWidth="400.0"
+      xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="client.controllers.LoginController"
+      style="-fx-background-color: white;">
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+   </padding>
+   <children>
+      <Label text="STREET DRIFT">
+         <font>
+            <Font name="System Bold" size="28.0" />
+         </font>
+      </Label>
+      <TextField fx:id="loginField" maxWidth="250.0" promptText="Логин" style="-fx-padding: 10;" />
+      <PasswordField fx:id="passwordField" maxWidth="250.0" promptText="Пароль" style="-fx-padding: 10;" />
+
+      <Button maxWidth="250.0" onAction="#onLoginClick" text="ВОЙТИ"
+              style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 5; -fx-cursor: hand;" />
+
+      <Hyperlink fx:id="registerLink" onAction="#onRegisterLinkClick" text="Регистрация" />
+      <Hyperlink fx:id="guestLink" onAction="#onGuestClick" text="Войти как гость" textFill="#808080" />
+   </children>
+</VBox>

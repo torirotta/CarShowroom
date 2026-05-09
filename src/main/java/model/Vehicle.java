@@ -21,13 +21,13 @@ public abstract class Vehicle implements Serializable {
         this.vehicleType = vehicleType;
     }
     // Геттеры
-    public int GetID() { return id; }
-    public String GetBrand() { return brand; }
-    public String GetModel() { return model; }
-    public String GetVin() { return vin; }
-    public String GetStatus() { return status; }
-    public double GetPrice() { return price; }
-    public String GetVehicleType() { return vehicleType; }
+    public int getId() { return id; }
+    public String getBrand() { return brand; }
+    public String getModel() { return model; }
+    public String getVin() { return vin; }
+    public String getStatus() { return status; }
+    public double getPrice() { return price; }
+    public String getVehicleType() { return vehicleType; }
     // Сеттеры
     public void SetBrand(String brand) { this.brand = brand; }
     public void SetModel(String model) { this.model = model; }

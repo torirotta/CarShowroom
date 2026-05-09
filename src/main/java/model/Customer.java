@@ -14,10 +14,12 @@ public class Customer implements Serializable {
         this.phone = phone;
     }
     // Геттеры
-    public String GetFullName() { return firstName + " " + lastName; }
-    public String GetPhone() { return phone; }
-    public int GetID() { return id; }
-    public int GetUserID() { return userID; }
+    public String getFirstName() { return firstName; }
+    public String getLastName() { return lastName; }
+    public String getFullName() { return firstName + " " + lastName; }
+    public String getPhone() { return phone; }
+    public int getId() { return id; }
+    public int getUserId() { return userID; }
     // Сеттеры
     public void SetFirstName(String firstName) { this.firstName = firstName; }
     public void SetLastName(String lastName) { this.lastName = lastName; }

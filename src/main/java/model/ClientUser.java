@@ -5,5 +5,5 @@ public class ClientUser extends User {
         super(id, login, password, 3); // 3 — это ID роли CUSTOMER в базе
     }
     @Override
-    public String GetRoleName() { return "CUSTOMER_USER"; }
+    public String getRoleName() { return "CUSTOMER_USER"; }
 }

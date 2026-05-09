@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="client.controllers.CatalogController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+    <children>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Введите марку..." prefWidth="200" />
+            <Button text="🔍 Найти" onAction="#onSearchClick" style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+            <Button text="🔄 Сброс" onAction="#loadData" />
+        </HBox>
+
+        <TableView fx:id="vehicleTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50" />
+                <TableColumn fx:id="brandColumn" text="Марка" prefWidth="120" />
+                <TableColumn fx:id="modelColumn" text="Модель" prefWidth="120" />
+                <TableColumn fx:id="priceColumn" text="Цена" prefWidth="100" />
+                <TableColumn fx:id="typeColumn" text="Тип" prefWidth="80" />
+            </columns>
+        </TableView>
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="buyBtn" text="КУПИТЬ" onAction="#onBuyClick" style="-fx-background-color: #2ecc71; -fx-text-fill: white;" />
+                <Button fx:id="deleteBtn" text="УДАЛИТЬ" onAction="#onDeleteClick" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

@@ -4,5 +4,5 @@ public class Admin extends User {
         super(id, login, password, 1); // 1 — это ID роли ADMIN в базе
     }
     @Override
-    public String GetRoleName() { return "ADMIN"; }
+    public String getRoleName() { return "ADMIN"; }
 }
