@@ -10,54 +10,87 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.controllers.MenuController">
+<AnchorPane prefHeight="650.0" prefWidth="950.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.controllers.MenuController">
    <children>
-      <BorderPane layoutX="68.0" layoutY="-13.0" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #f4f4f4;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <BorderPane prefHeight="650.0" prefWidth="950.0"
+                  style="-fx-background-color: #f4f4f4;"
+                  AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                  AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+         <!-- ШАПКА -->
          <top>
-            <HBox prefHeight="60.0" prefWidth="200.0" spacing="20.0" style="-fx-background-color: #2c3e50;" BorderPane.alignment="CENTER_LEFT">
+            <HBox prefHeight="60.0" spacing="15.0" alignment="CENTER_LEFT"
+                  style="-fx-background-color: #2c3e50;">
                <padding>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                  <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
                </padding>
                <children>
                   <Label text="STREET DRIFT | АВТОСАЛОН" textFill="WHITE">
-                     <font>
-                        <Font name="System Bold" size="28.0" />
-                     </font>
+                     <font><Font name="System Bold" size="24.0" /></font>
                   </Label>
-                  <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" onAction="#onExitClick" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="ВЫХОД">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Button>
+                  <Region prefHeight="10.0" prefWidth="20.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="userInfoLabel" textFill="#aad4f5" style="-fx-font-size: 13;">
+                     <font><Font size="13.0" /></font>
+                  </Label>
+                  <Button mnemonicParsing="false" onAction="#onExitClick"
+                          style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 4; -fx-cursor: hand;"
+                          text="ВЫХОД" />
                </children>
             </HBox>
          </top>
+
+         <!-- БОКОВОЕ МЕНЮ -->
          <left>
-            <VBox prefHeight="200.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #dddddd; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
+            <VBox prefWidth="200.0" spacing="5.0"
+                  style="-fx-background-color: #ffffff; -fx-border-color: #dddddd; -fx-border-width: 0 1 0 0;">
                <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  <Insets bottom="20.0" left="10.0" right="10.0" top="20.0" />
                </padding>
                <children>
-                  <Button fx:id="catalogBtn" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onCatalogClick" style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-alignment: CENTER_LEFT; -fx-padding: 10 20; -fx-font-size: 14px;" text="🚗 Каталог" textAlignment="CENTER">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
+                  <Button fx:id="catalogBtn" maxWidth="1.7976931348623157E308"
+                          onAction="#onCatalogClick"
+                          style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-alignment: CENTER_LEFT; -fx-padding: 10 15; -fx-font-size: 14px; -fx-cursor: hand;"
+                          text="🚗  Каталог" mnemonicParsing="false">
+                     <font><Font size="14.0" /></font>
                   </Button>
-                  <Button fx:id="ordersBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-alignment: CENTER_LEFT; -fx-padding: 10 20; -fx-font-size: 14px;" text="📋 Мои заказы">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
+                  <Button fx:id="ordersBtn" maxWidth="1.7976931348623157E308"
+                          onAction="#onOrdersClick"
+                          style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-alignment: CENTER_LEFT; -fx-padding: 10 15; -fx-font-size: 14px; -fx-cursor: hand;"
+                          text="📋  Мои заказы" mnemonicParsing="false">
+                     <font><Font size="14.0" /></font>
                   </Button>
-                  <Button fx:id="profileBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-alignment: CENTER_LEFT; -fx-padding: 10 20; -fx-font-size: 14px;" text="👤 Профиль" />
-                  <Button fx:id="adminBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-alignment: CENTER_LEFT; -fx-padding: 10 20; -fx-font-size: 14px;" text="💾 Админка" />
+                  <Button fx:id="profileBtn" maxWidth="1.7976931348623157E308"
+                          onAction="#onProfileClick"
+                          style="-fx-background-color: transparent; -fx-text-fill: #333333; -fx-alignment: CENTER_LEFT; -fx-padding: 10 15; -fx-font-size: 14px; -fx-cursor: hand;"
+                          text="👤  Профиль" mnemonicParsing="false">
+                     <font><Font size="14.0" /></font>
+                  </Button>
+                  <Button fx:id="managerBtn" maxWidth="1.7976931348623157E308"
+                          onAction="#onManagerClick"
+                          style="-fx-background-color: transparent; -fx-text-fill: #2980b9; -fx-alignment: CENTER_LEFT; -fx-padding: 10 15; -fx-font-size: 14px; -fx-cursor: hand;"
+                          text="🏢  Панель менеджера" mnemonicParsing="false">
+                     <font><Font size="14.0" /></font>
+                  </Button>
+                  <Button fx:id="adminBtn" maxWidth="1.7976931348623157E308"
+                          onAction="#onAdminClick"
+                          style="-fx-background-color: transparent; -fx-text-fill: #8e44ad; -fx-alignment: CENTER_LEFT; -fx-padding: 10 15; -fx-font-size: 14px; -fx-cursor: hand;"
+                          text="💾  Администратор" mnemonicParsing="false">
+                     <font><Font size="14.0" /></font>
+                  </Button>
                </children>
             </VBox>
          </left>
+
+         <!-- ЦЕНТРАЛЬНАЯ ОБЛАСТЬ КОНТЕНТА -->
          <center>
-            <AnchorPane fx:id="contentArea" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+            <AnchorPane fx:id="contentArea"
+                        style="-fx-background-color: #f9f9f9;"
+                        BorderPane.alignment="CENTER" />
          </center>
+
       </BorderPane>
    </children>
 </AnchorPane>

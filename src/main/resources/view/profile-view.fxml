@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" alignment="TOP_CENTER"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="client.controllers.ProfileController"
+      style="-fx-background-color: #f9f9f9;">
+    <padding>
+        <Insets bottom="40.0" left="50.0" right="50.0" top="40.0" />
+    </padding>
+    <children>
+
+        <!-- Заголовок -->
+        <Label text="МОЙ ПРОФИЛЬ" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+            <font><Font name="System Bold" size="22.0" /></font>
+        </Label>
+
+        <Separator />
+
+        <!-- Карточка профиля -->
+        <VBox spacing="5.0" alignment="CENTER"
+              style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;">
+            <children>
+                <Label text="👤" style="-fx-font-size: 48;" />
+                <Label fx:id="fullNameLabel" text="" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Label fx:id="loginLabel" text="" style="-fx-font-size: 13; -fx-text-fill: #777;" />
+            </children>
+        </VBox>
+
+        <Separator />
+
+        <!-- Форма редактирования -->
+        <VBox spacing="12.0" maxWidth="400.0" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;">
+            <children>
+                <Label text="Редактировать данные" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #555;">
+                    <font><Font name="System Bold" size="14.0" /></font>
+                </Label>
+
+                <GridPane hgap="12.0" vgap="10.0">
+                    <children>
+                        <Label text="Телефон:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                               style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                        <TextField fx:id="phoneField" promptText="+7 (___) ___-__-__"
+                                   prefWidth="220.0" style="-fx-padding: 8;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Новый пароль:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                               style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                        <PasswordField fx:id="newPasswordField" promptText="Оставьте пустым, если не меняете"
+                                       prefWidth="220.0" style="-fx-padding: 8;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Подтверждение:" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                               style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                        <PasswordField fx:id="confirmPasswordField" promptText="Повторите новый пароль"
+                                       prefWidth="220.0" style="-fx-padding: 8;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <!-- Кнопка сохранения -->
+        <HBox alignment="CENTER">
+            <children>
+                <Button text="💾  Сохранить изменения" onAction="#onSaveClick"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-padding: 12 30; -fx-background-radius: 6; -fx-cursor: hand;" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>

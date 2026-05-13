@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="client.controllers.AdminOrdersController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+    <children>
+        <Label text="ЗАЯВКИ НА ПОКУПКУ" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+        <TableView fx:id="orderTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" prefWidth="50" />
+                <TableColumn fx:id="brandCol" text="Марка" prefWidth="120" />
+                <TableColumn fx:id="modelCol" text="Модель" prefWidth="120" />
+                <TableColumn fx:id="priceCol" text="Цена" prefWidth="100" />
+            </columns>
+        </TableView>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="ПОДТВЕРДИТЬ ПРОДАЖУ" onAction="#onApproveClick"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="ОТКЛОНИТЬ" onAction="#onRejectClick"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+        </HBox>
+    </children>
+</VBox>

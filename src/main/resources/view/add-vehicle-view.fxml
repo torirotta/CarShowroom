@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="client.controllers.AddVehicleController"
+      style="-fx-background-color: white;"
+      prefWidth="420.0">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="25.0" />
+    </padding>
+    <children>
+
+        <!-- Заголовок -->
+        <Label text="➕ ДОБАВИТЬ АВТОМОБИЛЬ" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+
+        <Separator />
+
+        <!-- Форма -->
+        <GridPane hgap="15.0" vgap="12.0">
+            <children>
+                <!-- Тип -->
+                <Label text="Тип:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                       style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                <ComboBox fx:id="typeCombo" prefWidth="230.0"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <!-- Марка -->
+                <Label text="Марка:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                       style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                <TextField fx:id="brandField" promptText="Например: Toyota" prefWidth="230.0"
+                           style="-fx-padding: 8;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <!-- Модель -->
+                <Label text="Модель:" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                       style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                <TextField fx:id="modelField" promptText="Например: Camry" prefWidth="230.0"
+                           style="-fx-padding: 8;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <!-- VIN -->
+                <Label text="VIN:" GridPane.columnIndex="0" GridPane.rowIndex="3"
+                       style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                <TextField fx:id="vinField" promptText="17 символов" prefWidth="230.0"
+                           style="-fx-padding: 8;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <!-- Цена -->
+                <Label text="Цена (руб.):" GridPane.columnIndex="0" GridPane.rowIndex="4"
+                       style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                <TextField fx:id="priceField" promptText="Например: 1500000" prefWidth="230.0"
+                           style="-fx-padding: 8;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <!-- Тип кузова (только для легковых) -->
+                <Label fx:id="bodyTypeLabel" text="Тип кузова:" GridPane.columnIndex="0" GridPane.rowIndex="5"
+                       style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                <TextField fx:id="bodyTypeField" promptText="седан, хэтчбек, SUV..." prefWidth="230.0"
+                           style="-fx-padding: 8;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                <!-- Грузоподъёмность (только для грузовых) -->
+                <Label fx:id="loadCapacityLabel" text="Груз., т.:" GridPane.columnIndex="0" GridPane.rowIndex="6"
+                       style="-fx-font-weight: bold; -fx-text-fill: #444;" />
+                <TextField fx:id="loadCapacityField" promptText="Например: 5.0" prefWidth="230.0"
+                           style="-fx-padding: 8;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            </children>
+        </GridPane>
+
+        <Separator />
+
+        <!-- Кнопки -->
+        <HBox spacing="15.0" alignment="CENTER_RIGHT">
+            <children>
+                <Button text="Отмена" onAction="#onCancelClick"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 4; -fx-cursor: hand;" />
+                <Button text="✔ Добавить в каталог" onAction="#onAddClick"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 4; -fx-cursor: hand;" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>

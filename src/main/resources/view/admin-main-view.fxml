@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="870.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.controllers.AdminMainController">
+    <children>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                 AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <tabs>
+
+                <!-- ═══ ВКЛАДКА 1: ЗАЯВКИ НА ПОКУПКУ ═══ -->
+                <Tab text="📋 Заявки на покупку">
+                    <content>
+                        <VBox spacing="10.0">
+                            <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                            <children>
+                                <Label text="ЗАЯВКИ НА ПОКУПКУ (зарезервированные авто)" style="-fx-font-weight: bold; -fx-font-size: 14;">
+                                    <font><Font name="System Bold" size="14.0" /></font>
+                                </Label>
+                                <TableView fx:id="orderTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="orderIdCol"    text="ID"     prefWidth="50.0" />
+                                        <TableColumn fx:id="orderBrandCol" text="Марка"  prefWidth="130.0" />
+                                        <TableColumn fx:id="orderModelCol" text="Модель" prefWidth="130.0" />
+                                        <TableColumn fx:id="orderPriceCol" text="Цена"   prefWidth="110.0" />
+                                        <TableColumn fx:id="orderVinCol"   text="VIN"    prefWidth="170.0" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                                <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                                    <children>
+                                        <Button text="✔ ПОДТВЕРДИТЬ ПРОДАЖУ" onAction="#onApproveOrder"
+                                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 4; -fx-cursor: hand;" />
+                                        <Button text="✖ ОТКЛОНИТЬ ЗАЯВКУ" onAction="#onRejectOrder"
+                                                style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 4; -fx-cursor: hand;" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <!-- ═══ ВКЛАДКА 2: УПРАВЛЕНИЕ АВТОПАРКОМ ═══ -->
+                <Tab text="🚗 Автопарк">
+                    <content>
+                        <VBox spacing="10.0">
+                            <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                            <children>
+                                <Label text="УПРАВЛЕНИЕ АВТОПАРКОМ" style="-fx-font-weight: bold; -fx-font-size: 14;">
+                                    <font><Font name="System Bold" size="14.0" /></font>
+                                </Label>
+                                <TableView fx:id="allVehicleTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="avIdCol"     text="ID"     prefWidth="50.0" />
+                                        <TableColumn fx:id="avBrandCol"  text="Марка"  prefWidth="110.0" />
+                                        <TableColumn fx:id="avModelCol"  text="Модель" prefWidth="110.0" />
+                                        <TableColumn fx:id="avPriceCol"  text="Цена"   prefWidth="100.0" />
+                                        <TableColumn fx:id="avStatusCol" text="Статус" prefWidth="90.0" />
+                                        <TableColumn fx:id="avTypeCol"   text="Тип"    prefWidth="70.0" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                                <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                                    <children>
+                                        <Button text="+ Добавить авто" onAction="#onAddVehicleAdmin"
+                                                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 4; -fx-cursor: hand;" />
+                                        <Button text="🗑 Удалить авто" onAction="#onDeleteVehicleAdmin"
+                                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 4; -fx-cursor: hand;" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <!-- ═══ ВКЛАДКА 3: МЕНЕДЖЕРЫ ═══ -->
+                <Tab text="👥 Менеджеры">
+                    <content>
+                        <VBox spacing="12.0">
+                            <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                            <children>
+                                <Label text="УПРАВЛЕНИЕ МЕНЕДЖЕРАМИ" style="-fx-font-weight: bold; -fx-font-size: 14;">
+                                    <font><Font name="System Bold" size="14.0" /></font>
+                                </Label>
+                                <TableView fx:id="managerTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="mgrIdCol"    text="ID"    prefWidth="70.0" />
+                                        <TableColumn fx:id="mgrLoginCol" text="Логин" prefWidth="250.0" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                                <!-- Форма добавления менеджера -->
+                                <HBox spacing="10.0" alignment="CENTER_LEFT"
+                                      style="-fx-background-color: #ecf0f1; -fx-padding: 12; -fx-border-radius: 6; -fx-background-radius: 6;">
+                                    <children>
+                                        <Label text="Новый менеджер:" style="-fx-font-weight: bold;" />
+                                        <TextField fx:id="mgrLoginInput" promptText="Логин" prefWidth="160.0" style="-fx-padding: 7;" />
+                                        <PasswordField fx:id="mgrPasswordInput" promptText="Пароль" prefWidth="160.0" style="-fx-padding: 7;" />
+                                        <Button text="Добавить" onAction="#onAddManager"
+                                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14; -fx-background-radius: 4; -fx-cursor: hand;" />
+                                        <Button text="🗑 Удалить" onAction="#onDeleteManager"
+                                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 14; -fx-background-radius: 4; -fx-cursor: hand;" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <!-- ═══ ВКЛАДКА 4: ВСЕ ЗАКАЗЫ ═══ -->
+                <Tab text="📄 Все заказы">
+                    <content>
+                        <VBox spacing="10.0">
+                            <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                            <children>
+                                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label text="ИСТОРИЯ ВСЕХ ЗАКАЗОВ" style="-fx-font-weight: bold; -fx-font-size: 14;">
+                                            <font><Font name="System Bold" size="14.0" /></font>
+                                        </Label>
+                                        <Button text="↺ Обновить" onAction="#onRefreshOrders"
+                                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 6 12; -fx-background-radius: 4; -fx-cursor: hand;" />
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="allOrdersTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="aoIdCol"       text="№"          prefWidth="50.0" />
+                                        <TableColumn fx:id="aoBrandCol"    text="Марка"       prefWidth="110.0" />
+                                        <TableColumn fx:id="aoModelCol"    text="Модель"      prefWidth="110.0" />
+                                        <TableColumn fx:id="aoCustomerCol" text="ID клиента"  prefWidth="90.0" />
+                                        <TableColumn fx:id="aoPriceCol"    text="Сумма, руб." prefWidth="110.0" />
+                                        <TableColumn fx:id="aoDateCol"     text="Дата"        prefWidth="100.0" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <!-- ═══ ВКЛАДКА 5: СТАТИСТИКА ═══ -->
+                <Tab text="📊 Статистика">
+                    <content>
+                        <VBox spacing="25.0" alignment="CENTER">
+                            <padding><Insets bottom="40.0" left="40.0" right="40.0" top="40.0" /></padding>
+                            <children>
+                                <Label text="СТАТИСТИКА АВТОСАЛОНА" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+                                    <font><Font name="System Bold" size="20.0" /></font>
+                                </Label>
+                                <Label fx:id="profitLabel"
+                                       text="Нажмите 'Обновить' для получения данных"
+                                       style="-fx-font-size: 22; -fx-text-fill: #27ae60; -fx-font-weight: bold; -fx-background-color: #eafaf1; -fx-padding: 20 30; -fx-background-radius: 8;">
+                                    <font><Font size="22.0" /></font>
+                                </Label>
+                                <Label fx:id="onlineLabel"
+                                       style="-fx-font-size: 15; -fx-text-fill: #555;" />
+                                <Button text="↺ Обновить статистику" onAction="#onRefreshStats"
+                                        style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12 30; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 14;" />
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </children>
+</AnchorPane>

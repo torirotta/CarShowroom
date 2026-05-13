@@ -7,51 +7,30 @@ import model.User;
 import model.Vehicle;
 import network.Request;
 import network.Response;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class VehicleController {
-    public Response getAllVehicles(Request request) { // Добавили Request в скобки
+
+    public Response getAllVehicles(Request request) {
         List<Vehicle> vehicleList = new ArrayList<>();
-
-        // 1. Узнаем роль пользователя (мы положим пользователя в request.getAdditionalData() позже)
         User user = (User) request.getAdditionalData();
-
-        // 2. Базовый SQL запрос
         String sql = "SELECT v.*, c.body_type, t.load_capacity " +
                 "FROM vehicles v " +
                 "LEFT JOIN cars c ON v.id = c.vehicle_id " +
                 "LEFT JOIN trucks t ON v.id = t.vehicle_id";
-
-        // 3. БИЗНЕС-ЛОГИКА: Если это не админ и не менеджер, добавляем фильтр
+        // Клиенты и гости видят только доступные машины
         if (user == null || (!"ADMIN".equals(user.getRoleName()) && !"MANAGER".equals(user.getRoleName()))) {
             sql += " WHERE v.status = 'available'";
         }
-
+        sql += " ORDER BY v.id";
         try (Connection db = DatabaseHandler.getInstance().getConnection();
-             PreparedStatement statement = db.prepareStatement(sql)) {
-
-            ResultSet res = statement.executeQuery();
-            // ... тут твой старый цикл while(res.next()) без изменений ...
+             PreparedStatement st = db.prepareStatement(sql)) {
+            ResultSet res = st.executeQuery();
             while (res.next()) {
-                String type = res.getString("vehicle_type");
-                if ("car".equals(type)) {
-                    vehicleList.add(new Car(
-                            res.getInt("id"), res.getString("brand"), res.getString("model"),
-                             res.getString("vin"), res.getString("status"),res.getDouble("price"),
-                            res.getString("body_type")
-                    ));
-                } else if ("truck".equals(type)) {
-                    vehicleList.add(new Truck(
-                            res.getInt("id"), res.getString("brand"), res.getString("model"),
-                             res.getString("vin"), res.getString("status"), res.getDouble("price"),
-                            res.getDouble("load_capacity")
-                    ));
-                }
+                vehicleList.add(buildVehicle(res));
             }
             return new Response(true, "Список транспорта получен", (java.io.Serializable) vehicleList);
         } catch (Exception e) {
@@ -59,33 +38,110 @@ public class VehicleController {
             return new Response(false, "Ошибка при получении списка машин", null);
         }
     }
-    // Добавление авто для менеджера и админа
-    public Response addVehicle(network.Request request) {
-        Vehicle v = (Vehicle) request.getData();
-        Connection db = null;
 
+    // Зарезервированные машины (заявки на покупку)
+    public Response getReservedVehicles() {
+        List<Vehicle> reservedList = new ArrayList<>();
+        String sql = "SELECT v.*, c.body_type, t.load_capacity " +
+                "FROM vehicles v " +
+                "LEFT JOIN cars c ON v.id = c.vehicle_id " +
+                "LEFT JOIN trucks t ON v.id = t.vehicle_id " +
+                "WHERE v.status = 'reserved' ORDER BY v.id";
+        try (Connection db = DatabaseHandler.getInstance().getConnection();
+             PreparedStatement st = db.prepareStatement(sql)) {
+            ResultSet res = st.executeQuery();
+            while (res.next()) {
+                reservedList.add(buildVehicle(res));
+            }
+            return new Response(true, "Список зарезервированных авто получен", (java.io.Serializable) reservedList);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response(false, "Ошибка при получении списка заявок: " + e.getMessage(), null);
+        }
+    }
+
+    // Подтверждение продажи (менеджер/администратор)
+    public Response approveOrder(Request request) {
+        int vehicleId = (int) request.getData();
+        User manager = (User) request.getAdditionalData();
+        Connection db = null;
         try {
             db = DatabaseHandler.getInstance().getConnection();
             db.setAutoCommit(false);
+            // Обновляем статус автомобиля
+            String sqlVehicle = "UPDATE vehicles SET status = 'sold' WHERE id = ?";
+            try (PreparedStatement st = db.prepareStatement(sqlVehicle)) {
+                st.setInt(1, vehicleId);
+                st.executeUpdate();
+            }
+            // Обновляем manager_id в заказе, если менеджер известен
+            if (manager != null) {
+                String sqlOrder = "UPDATE orders SET manager_id = ? WHERE vehicle_id = ? ORDER BY id DESC LIMIT 1";
+                try (PreparedStatement st = db.prepareStatement(sqlOrder)) {
+                    st.setInt(1, manager.getId());
+                    st.setInt(2, vehicleId);
+                    st.executeUpdate();
+                }
+            }
+            db.commit();
+            return new Response(true, "Продажа успешно подтверждена!", null);
+        } catch (Exception e) {
+            if (db != null) try { db.rollback(); } catch (SQLException ex) {}
+            return new Response(false, "Ошибка при подтверждении: " + e.getMessage(), null);
+        } finally {
+            if (db != null) try { db.setAutoCommit(true); } catch (SQLException e) {}
+        }
+    }
 
-            // Запись общую таблицу vehicles
+    // Отклонение заявки (менеджер/администратор)
+    public Response rejectOrder(Request request) {
+        int vehicleId = (int) request.getData();
+        Connection db = null;
+        try {
+            db = DatabaseHandler.getInstance().getConnection();
+            db.setAutoCommit(false);
+            // Удаляем запись заказа
+            String sqlDeleteOrder = "DELETE FROM orders WHERE vehicle_id = ? ORDER BY id DESC LIMIT 1";
+            try (PreparedStatement st = db.prepareStatement(sqlDeleteOrder)) {
+                st.setInt(1, vehicleId);
+                st.executeUpdate();
+            }
+            // Возвращаем машину в каталог
+            String sqlVehicle = "UPDATE vehicles SET status = 'available' WHERE id = ?";
+            try (PreparedStatement st = db.prepareStatement(sqlVehicle)) {
+                st.setInt(1, vehicleId);
+                st.executeUpdate();
+            }
+            db.commit();
+            return new Response(true, "Заявка отклонена, автомобиль возвращен в каталог", null);
+        } catch (Exception e) {
+            if (db != null) try { db.rollback(); } catch (SQLException ex) {}
+            return new Response(false, "Ошибка при отклонении заявки: " + e.getMessage(), null);
+        } finally {
+            if (db != null) try { db.setAutoCommit(true); } catch (SQLException e) {}
+        }
+    }
+
+    // Добавление нового автомобиля (менеджер/администратор)
+    public Response addVehicle(Request request) {
+        Vehicle v = (Vehicle) request.getData();
+        Connection db = null;
+        try {
+            db = DatabaseHandler.getInstance().getConnection();
+            db.setAutoCommit(false);
             String sqlV = "INSERT INTO vehicles (brand, model, price, vin, status, vehicle_type) VALUES (?, ?, ?, ?, ?, ?)";
             int newId = 0;
-
             try (PreparedStatement st = db.prepareStatement(sqlV, PreparedStatement.RETURN_GENERATED_KEYS)) {
                 st.setString(1, v.getBrand());
                 st.setString(2, v.getModel());
                 st.setDouble(3, v.getPrice());
                 st.setString(4, v.getVin());
-                st.setString(5, v.getStatus());
+                st.setString(5, "available");
                 st.setString(6, v.getVehicleType());
                 st.executeUpdate();
-                // ID, который база только что создала
                 ResultSet keys = st.getGeneratedKeys();
                 if (keys.next()) newId = keys.getInt(1);
             }
-
-            // Запись в спец таблицы
             if (v instanceof Car) {
                 String sqlC = "INSERT INTO cars (vehicle_id, body_type) VALUES (?, ?)";
                 try (PreparedStatement st = db.prepareStatement(sqlC)) {
@@ -101,77 +157,64 @@ public class VehicleController {
                     st.executeUpdate();
                 }
             }
-
             db.commit();
-            return new Response(true, "Машина успешно добавлена в каталог", null);
+            return new Response(true, "Автомобиль успешно добавлен в каталог", null);
         } catch (Exception e) {
             if (db != null) try { db.rollback(); } catch (SQLException ex) {}
             return new Response(false, "Ошибка добавления: " + e.getMessage(), null);
+        } finally {
+            if (db != null) try { db.setAutoCommit(true); } catch (SQLException e) {}
         }
     }
-    // Поиск авто по фильтру
-    public Response getVehiclesByFilter(network.Request request) {
-        // клиент прислал строку (марку машины) в поле data
-        String brandFilter = (String) request.getData();
-        List<model.Vehicle> filteredList = new ArrayList<>();
 
-        // LIKE, чтобы искать даже по части названия
+    // Поиск по марке
+    public Response getVehiclesByFilter(Request request) {
+        String brandFilter = (String) request.getData();
+        List<Vehicle> filteredList = new ArrayList<>();
         String sql = "SELECT v.*, c.body_type, t.load_capacity " +
                 "FROM vehicles v " +
                 "LEFT JOIN cars c ON v.id = c.vehicle_id " +
                 "LEFT JOIN trucks t ON v.id = t.vehicle_id " +
-                "WHERE v.brand LIKE ?";
-
-        try (java.sql.Connection db = database.DatabaseHandler.getInstance().getConnection();
-             java.sql.PreparedStatement st = db.prepareStatement(sql)) {
-
-            st.setString(1, "%" + brandFilter + "%"); // Поиск совпадения в любом месте строки
-            java.sql.ResultSet res = st.executeQuery();
-
+                "WHERE v.brand LIKE ? AND v.status = 'available'";
+        try (Connection db = DatabaseHandler.getInstance().getConnection();
+             PreparedStatement st = db.prepareStatement(sql)) {
+            st.setString(1, "%" + brandFilter + "%");
+            ResultSet res = st.executeQuery();
             while (res.next()) {
-                String type = res.getString("vehicle_type");
-                if ("car".equals(type)) {
-                    filteredList.add(new model.Car(
-                            res.getInt("id"),
-                            res.getString("brand"),
-                            res.getString("model"),
-                            res.getString("vin"),
-                            res.getString("status"),
-                            res.getDouble("price"),
-                            res.getString("body_type")
-                    ));
-                } else if ("truck".equals(type)) {
-                    filteredList.add(new model.Truck(
-                            res.getInt("id"),
-                            res.getString("brand"),
-                            res.getString("model"),
-                            res.getString("vin"),
-                            res.getString("status"),
-                            res.getDouble("price"),
-                            res.getDouble("load_capacity")
-                    ));
-                }
+                filteredList.add(buildVehicle(res));
             }
-            return new network.Response(true, "Результаты поиска", (java.io.Serializable) filteredList);
+            return new Response(true, "Результаты поиска", (java.io.Serializable) filteredList);
         } catch (Exception e) {
-            return new network.Response(false, "Ошибка поиска: " + e.getMessage(), null);
+            return new Response(false, "Ошибка поиска: " + e.getMessage(), null);
         }
     }
-    // Удаление авто
-    public Response deleteVehicle(network.Request request) {
+
+    // Удаление автомобиля (администратор)
+    // Требует ON DELETE CASCADE на таблицах cars/trucks для vehicle_id
+    public Response deleteVehicle(Request request) {
         int vehicleId = (int) request.getData();
-        // Так как есть Class Table Inheritance, удаляем только из главной таблицы vehicles,
-        // а из cars и trucks удалится благодаря ON DELETE CASCADE
         String sql = "DELETE FROM vehicles WHERE id = ?";
-
-        try (java.sql.Connection db = database.DatabaseHandler.getInstance().getConnection();
-             java.sql.PreparedStatement st = db.prepareStatement(sql)) {
-
+        try (Connection db = DatabaseHandler.getInstance().getConnection();
+             PreparedStatement st = db.prepareStatement(sql)) {
             st.setInt(1, vehicleId);
             st.executeUpdate();
-            return new Response(true, "Автомобиль успешно списан", null);
+            return new Response(true, "Автомобиль успешно удален из системы", null);
         } catch (Exception e) {
             return new Response(false, "Ошибка удаления авто: " + e.getMessage(), null);
+        }
+    }
+
+    // Вспомогательный метод: собирает объект Vehicle из ResultSet
+    private Vehicle buildVehicle(ResultSet res) throws SQLException {
+        String type = res.getString("vehicle_type");
+        if ("car".equals(type)) {
+            return new Car(res.getInt("id"), res.getString("brand"), res.getString("model"),
+                    res.getString("vin"), res.getString("status"), res.getDouble("price"),
+                    res.getString("body_type"));
+        } else {
+            return new Truck(res.getInt("id"), res.getString("brand"), res.getString("model"),
+                    res.getString("vin"), res.getString("status"), res.getDouble("price"),
+                    res.getDouble("load_capacity"));
         }
     }
 }

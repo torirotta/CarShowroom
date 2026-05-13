@@ -6,8 +6,6 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class ClientApp extends Application {
@@ -15,14 +13,12 @@ public class ClientApp extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/login-view.fxml"));
-
         Parent root = loader.load();
-
         Scene scene = new Scene(root, 400, 500);
-
-        primaryStage.setTitle("StreetDrift - Автосалон");
+        primaryStage.setTitle("STREET DRIFT | Автосалон");
         primaryStage.setScene(scene);
-        primaryStage.setResizable(false); // Чтобы дизайн не ломался при растягивании
+        primaryStage.setResizable(false);
+        primaryStage.centerOnScreen();
         primaryStage.show();
     }
 
